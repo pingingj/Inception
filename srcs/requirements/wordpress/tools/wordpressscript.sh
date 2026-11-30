@@ -10,12 +10,26 @@ cd /var/www/html
 
 echo "Waiting for MariaDB..."
 
-until mariadb-admin ping \
-    --host=mariadb \
-    --user="$INTRA_USER" \
-    --password="$DB_PASSWORD_USER" \
-    --silent; do
-    sleep 2
+# until mariadb-admin ping \
+#     --host=mariadb \
+#     --user="$INTRA_USER" \
+#     --password="$DB_PASSWORD_USER" \
+#     --silent; do
+#     sleep 2
+# done
+
+for i in {1..10}; do
+	echo "Pinging MariaDB"
+    if timeout 2 mariadb-admin ping --host=mariadb --user="$INTRA_USER" --password="$DB_PASSWORD_USER" \
+    	--silent; then
+        break
+    fi
+
+    if [ "$i" -eq 10 ]; then
+        echo "MariaDB is unavailable"
+        exit 1
+    fi
+    sleep 1
 done
 
 echo "MariaDB is ready."

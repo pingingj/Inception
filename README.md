@@ -85,6 +85,8 @@ https://docs.docker.com/get-started/docker-overview/ - Docker documentation
 
 https://medium.com/techmormo/how-do-docker-images-work-docker-made-easy-part-2-91d5c1a8d8a6 - What are Docker images and how they work.
 
+https://dev-aditya.medium.com/pid-1-and-tini-in-docker-why-your-container-ignores-ctrl-c-800b565cb76e - What is PID 1.
+
 https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/ - How to write a dockerfile.
 
 https://docs.docker.com/reference/dockerfile - Dockerfile instructions.

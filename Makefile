@@ -6,7 +6,7 @@
 #    By: daniel <daniel@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/15 16:43:36 by daniel            #+#    #+#              #
-#    Updated: 2026/09/24 16:50:47 by daniel           ###   ########.fr        #
+#    Updated: 2026/11/30 17:08:40 by daniel           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,7 +31,7 @@ clean:
 	$(COMPOSE) down
 
 fclean: clean
-	$(COMPOSE) down -v
+	$(COMPOSE) down -v --rmi all
 	sudo rm -rf $(DATA)
 # 	sudo rm -rf $(MARIADB)
 # 	sudo rm -rf $(WORDPRESS)
