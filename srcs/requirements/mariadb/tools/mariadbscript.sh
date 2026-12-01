@@ -21,9 +21,10 @@ fi
 mariadbd --user=mysql --datadir=/var/lib/mysql --socket=/run/mysqld/mysqld.sock --skip-networking &
 PID=$! # Starts the MariaDB server
 
-echo "PID = $PID"	
+echo "PID = $PID"
 
 for i in {1..10}; do
+	#pings the mariadb daemon through the socket
     if mariadb-admin --socket=/run/mysqld/mysqld.sock ping --silent; then
         break
     fi
@@ -38,6 +39,7 @@ done
 
 echo "MariaDB is workin"
 
+#Enters the db as root and creates wp, users, grants permissions
 mariadb --socket=/run/mysqld/mysqld.sock -u root << EOF
 CREATE DATABASE IF NOT EXISTS \`wordpress\`;
 CREATE USER IF NOT EXISTS '${INTRA_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD_USER}';
@@ -47,9 +49,15 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_PASSWORD_ROOT}';
 FLUSH PRIVILEGES;
 EOF
 
+#shutsdown the daemon since the service has to be PID 1
 mariadb-admin --socket=/run/mysqld/mysqld.sock -u root --password="${DB_PASSWORD_ROOT}" shutdown
 
+#Waits for the shutdown
 wait "$PID"
+
+#this file is created to know if the database is initialized or not
 touch /var/lib/mysql/.configured
 
+#replaces the first pid as mariadb daemon
 exec mariadbd --user=mysql --datadir=/var/lib/mysql
+echo "last pid $!"
