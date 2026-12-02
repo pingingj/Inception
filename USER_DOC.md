@@ -31,10 +31,22 @@ For example if the user makes a post with WordPress, an HTTPS request is sent to
 Since the project requires secrets you must create a secrets directory and password files these commands will achieve that
 
 	mkdir secrets
-	echo "123root" > ./secrets/MariaDBRoot.txt
-	echo "123user" > ./secrets/MariaDBUser.txt
-	echo "123wproot" > ./secrets/WordPressRoot.txt
-	echo "123user" > ./secrets/WordPressUser.txt
+	echo "example" > ./secrets/MariaDBRoot.txt
+	echo "example" > ./secrets/MariaDBUser.txt
+	echo "example" > ./secrets/WordPressRoot.txt
+	echo "example" > ./secrets/WordPressUser.txt
+
+It is also needed a .env for credentials 
+
+	DOMAIN_NAME=
+	DATABASE_NAME=
+	INTRA_USER=
+	WP_TITLE=
+	WP_ADMIN_NAME=
+	WP_USERNAME=
+	WP_USER_MAIL=
+	WP_ADMIN_MAIL=
+	WP_URL=
 
 ### Start
 To start up the project you must go on your terminal, enter the repository directory and type in the command make
